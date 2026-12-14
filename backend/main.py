@@ -26,14 +26,18 @@ async def lifespan(app:FastAPI):
 
     import spacy
     try:
-        app.state.nlp=spacy.load(SPACY_MODEL_PRIMARY)
+        app.state.nlp = spacy.load(SPACY_MODEL_PRIMARY)
         logger.info(f'Loaded {SPACY_MODEL_PRIMARY}')
-
     except OSError:
-        logger.warning(f'{SPACY_MODEL_PRIMARY} not found -falling back to {SPACY_MODEL_SECONDARY}')
-
-        app.state.nlp=spacy.load(SPACY_MODEL_SECONDARY)
-        logger.info(f'Loaded {SPACY_MODEL_SECONDARY} (Fallback)') #
+        logger.warning(f'{SPACY_MODEL_PRIMARY} not found - falling back to {SPACY_MODEL_SECONDARY}')
+        try:
+            app.state.nlp = spacy.load(SPACY_MODEL_SECONDARY)
+        except OSError:
+            logger.warning(f'{SPACY_MODEL_SECONDARY} not found - downloading automatically')
+            from spacy.cli import download
+            download(SPACY_MODEL_SECONDARY)
+            app.state.nlp = spacy.load(SPACY_MODEL_SECONDARY)
+        logger.info(f'Loaded {SPACY_MODEL_SECONDARY} (Fallback)')
 
     logger.info(f'Loading Sentence Transformer : {SENTENCE_TRANSFORMER_MODEL}')
 

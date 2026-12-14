@@ -33,7 +33,7 @@ SUPPORTED_MIME_TYPES = {
 SUPPORTED_EXTENSIONS={'.pdf','.doc','.docx'}
 
 SPACY_MODEL_PRIMARY='en_core_web_md'
-SPACY_MODEL_SECONDARY='"en_core_web_sm'
+SPACY_MODEL_SECONDARY='en_core_web_sm'
 _FINETUNED_MODEL_DIR = _PROJECT_ROOT / 'ml-model' / 'finetuned-bert'
 _DEFAULT_SENTENCE_TRANSFORMER = (
     str(_FINETUNED_MODEL_DIR) if _FINETUNED_MODEL_DIR.is_dir() else "all-MiniLM-L6-v2"
