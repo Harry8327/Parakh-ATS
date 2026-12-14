@@ -1,0 +1,46 @@
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+**/.streamlit/secrets.toml
+
+# Virtual Environments
+venv/
+.venv/
+env/
+ENV/
+
+# Python Bytecode & Caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.Python
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Logs & Runtime Files
+backend/logs/
+*.log
+
+# Large ML Model Weights (model.safetensors is ~418 MB, exceeds GitHub's 100 MB limit)
+ml-model/
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.h5
+*.onnx
+
+# Jupyter Notebooks
+.ipynb_checkpoints/
+
+# OS & Editor Files
+.DS_Store
+**/.DS_Store
+Thumbs.db
+.vscode/
+.idea/
